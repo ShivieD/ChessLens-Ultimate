@@ -1,73 +1,42 @@
-# React + TypeScript + Vite
+# ChessLens Ultimate
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Real-time chess coaching desktop app. Captures your screen, reads the board position, runs engine analysis, and shows you the best move in a floating overlay — all while you play on chess.com or lichess.
 
-Currently, two official plugins are available:
+## Quick Start
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+**Prerequisites:** [Node.js](https://nodejs.org/) (v18 or later)
 
-## React Compiler
+```bash
+# 1. Clone the repo
+git clone https://github.com/ShivieD/ChessLens-Ultimate.git
+cd ChessLens-Ultimate
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+# 2. Install dependencies
+npm install
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+# 3. Launch the app
+npm run electron:dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+That's it. The app will open automatically.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## First Run
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+1. Enter your name and [VideoDB API key](https://console.videodb.io) on the welcome screen
+2. Click **Live Session**
+3. Pick your color (White or Black)
+4. Open a game on chess.com or lichess
+5. Hit **Start Recording** — a floating widget appears with the best move
+
+## How It Works
+
+| Step | What happens |
+|------|-------------|
+| Screen Capture | Takes a screenshot every 2 seconds |
+| FEN Extraction | GPT-5.4 vision reads the board position |
+| Engine Analysis | Sends position to chess-api.com for the best move |
+| Floating Widget | Always-on-top overlay shows the move + eval next to your game |
+
+## Tech Stack
+
+Electron + React + TypeScript + Vite
